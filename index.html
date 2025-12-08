@@ -1,883 +1,759 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <title>Help Desk to Analyst - Project Closure</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8" />
+  <title>Help Desk to Analyst - Project Closure</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <style>
-        /* ===========================
+  <style>
+    /* ===========================
        THEME & GLOBAL SETTINGS
-       - Edit these CSS variables to change colors, fonts, and background
        ============================ */
-        :root {
-            --bg-gradient-start: #0f172a;
-            /* Desktop background gradient start */
-            --bg-gradient-end: #1e293b;
-            /* Desktop background gradient end   */
-            --bg-accent-1: #38bdf8;
-            /* Accent blue                      */
-            --bg-accent-2: #a855f7;
-            /* Secondary accent (purple)        */
+    :root {
+      --bg-gradient-start: #0f172a;
+      --bg-gradient-end: #1e293b;
+      --bg-accent-1: #38bdf8;
+      --bg-accent-2: #a855f7;
 
-            --window-bg: rgba(15, 23, 42, 0.85);
-            /* Window background (glass-like) */
-            --window-border: rgba(148, 163, 184, 0.4);
-            --window-shadow: 0 24px 60px rgba(15, 23, 42, 0.8);
+      --window-bg: rgba(15, 23, 42, 0.85);
+      --window-border: rgba(148, 163, 184, 0.4);
+      --window-shadow: 0 24px 60px rgba(15, 23, 42, 0.8);
 
-            --taskbar-bg: rgba(15, 23, 42, 0.7);
-            --taskbar-border: rgba(148, 163, 184, 0.6);
+      --taskbar-bg: rgba(15, 23, 42, 0.7);
+      --taskbar-border: rgba(148, 163, 184, 0.6);
 
-            --text-primary: #e5e7eb;
-            --text-muted: #9ca3af;
-            --accent-color: #38bdf8;
+      --text-primary: #e5e7eb;
+      --text-muted: #9ca3af;
+      --accent-color: #38bdf8;
 
-            --window-radius: 18px;
-            --transition-fast: 0.2s ease-out;
-            --transition-med: 0.3s ease;
+      --window-radius: 18px;
+      --transition-fast: 0.2s ease-out;
+      --transition-med: 0.3s ease;
 
-            --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        }
+      --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        html,
-        body {
-            height: 100%;
-        }
+    html,
+    body {
+      height: 100%;
+    }
 
-        body {
-            font-family: var(--font-stack);
-            color: var(--text-primary);
-            background: radial-gradient(circle at top left, var(--bg-accent-2) 0, transparent 45%),
-                radial-gradient(circle at bottom right, var(--bg-accent-1) 0, transparent 45%),
-                linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
-            overflow: hidden;
-        }
+    body {
+      font-family: var(--font-stack);
+      color: var(--text-primary);
+      background:
+        radial-gradient(circle at top left, var(--bg-accent-2) 0, transparent 45%),
+        radial-gradient(circle at bottom right, var(--bg-accent-1) 0, transparent 45%),
+        linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+      overflow: hidden;
+    }
 
-        /* Desktop wrapper */
-        .desktop {
-            position: relative;
-            min-height: 100vh;
-            padding: 2rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
+    /* Desktop wrapper */
+    .desktop {
+      position: relative;
+      min-height: 100vh;
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
 
-        /* Subtle dark overlay to improve contrast */
-        .desktop::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at top, rgba(15, 23, 42, 0.3), transparent 60%),
-                linear-gradient(to bottom, rgba(15, 23, 42, 0.35), rgba(15, 23, 42, 0.65));
-            pointer-events: none;
-            z-index: 0;
-        }
+    /* Subtle dark overlay to improve contrast */
+    .desktop::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top, rgba(15, 23, 42, 0.3), transparent 60%),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.35), rgba(15, 23, 42, 0.65));
+      pointer-events: none;
+      z-index: 0;
+      transition: background 0.45s ease;
+    }
 
-        /* ============================================
-       DESKTOP BACKGROUND TITLES (MAIN OVERLAY TEXT)
-       - Edit titles/subtitles here if needed
-       ============================================= */
-        .desktop-header {
-            position: absolute;
-            top: 10%;
-            left: 50%;
-            transform: translateX(-50%);
-            text-align: center;
-            color: var(--text-primary);
-            z-index: 1;
-            max-width: 90vw;
-        }
+    /* Desktop background titles */
+    .desktop-header {
+      position: absolute;
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      color: var(--text-primary);
+      z-index: 1;
+      max-width: 90vw;
+      transition: opacity 0.45s ease, filter 0.45s ease;
+    }
 
-        .desktop-header.dimmed {
-            opacity: 0.12;
-            filter: blur(1px);
-            transition: opacity 0.45s ease, filter 0.45s ease;
-        }
+    .desktop-header.dimmed {
+      opacity: 0.12;
+      filter: blur(1px);
+    }
 
-        .desktop.dimmed::before {
-            background: radial-gradient(circle at top, rgba(15, 23, 42, 0.55), transparent 60%),
-                linear-gradient(to bottom, rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.75));
-            transition: background 0.45s ease;
-        }
+    .desktop.dimmed::before {
+      background:
+        radial-gradient(circle at top, rgba(15, 23, 42, 0.55), transparent 60%),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.75));
+    }
 
+    .desktop-header h1 {
+      font-size: clamp(1.8rem, 3vw + 1rem, 3.2rem);
+      letter-spacing: 0.06em;
+      font-weight: 650;
+      text-shadow: 0 12px 35px rgba(15, 23, 42, 0.9);
+      margin-bottom: 0.6rem;
+    }
 
+    .desktop-header h2 {
+      font-size: clamp(0.9rem, 1rem + 0.3vw, 1.2rem);
+      font-weight: 400;
+      color: var(--text-muted);
+      text-shadow: 0 8px 24px rgba(15, 23, 42, 0.9);
+    }
 
-        .desktop-header h1 {
-            font-size: clamp(1.8rem, 3vw + 1rem, 3.2rem);
-            letter-spacing: 0.06em;
-            font-weight: 650;
-            text-shadow: 0 12px 35px rgba(15, 23, 42, 0.9);
-            margin-bottom: 0.6rem;
-        }
+    .desktop-author-badge {
+      margin-top: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.45), transparent 55%),
+        rgba(15, 23, 42, 0.75);
+      box-shadow: 0 14px 45px rgba(15, 23, 42, 0.9);
+      font-size: 0.9rem;
+      color: #e5f0ff;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+    }
 
-        .desktop-header h2 {
-            font-size: clamp(0.9rem, 1rem + 0.3vw, 1.2rem);
-            font-weight: 400;
-            color: var(--text-muted);
-            text-shadow: 0 8px 24px rgba(15, 23, 42, 0.9);
-        }
+    .desktop-author-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-color);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.9);
+    }
 
-        .desktop-author-badge {
-            margin-top: 1rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.6rem;
-            padding: 0.35rem 0.9rem;
-            border-radius: 999px;
-            background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.45), transparent 55%),
-                rgba(15, 23, 42, 0.75);
-            box-shadow: 0 14px 45px rgba(15, 23, 42, 0.9);
-            font-size: 0.9rem;
-            color: #e5f0ff;
-            border: 1px solid rgba(148, 163, 184, 0.6);
-        }
+    /* Center area (for windows) */
+    .desktop-center {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+    }
 
-        .desktop-author-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--accent-color);
-            box-shadow: 0 0 10px rgba(56, 189, 248, 0.9);
-        }
-
-        /* Center area (for windows, logically) */
-        .desktop-center {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            height: 100%;
-        }
-
-        /* ===========================
+    /* ===========================
        APP WINDOWS
        ============================ */
-        .app-window {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: min(900px, 90vw);
-            max-height: 82vh;
-            /* cap at 80% viewport height */
-            min-height: 48vh;
-            transform: translate(-50%, -48%) scale(0.97);
-            background: var(--window-bg);
-            border-radius: var(--window-radius);
-            border: 1px solid var(--window-border);
-            box-shadow: var(--window-shadow);
-            overflow: hidden;
-            opacity: 0;
-            pointer-events: none;
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
-            transition:
-                opacity var(--transition-med),
-                transform var(--transition-med);
-        }
+    .app-window {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(900px, 90vw);
+      max-height: 82vh;
+      min-height: 48vh;
+      transform: translate(-50%, -48%) scale(0.97);
+      background: var(--window-bg);
+      border-radius: var(--window-radius);
+      border: 1px solid var(--window-border);
+      box-shadow: var(--window-shadow);
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      transition:
+        opacity var(--transition-med),
+        transform var(--transition-med);
+    }
 
-        .app-window.focused {
-            height: 82vh;
-            /* actually uses more vertical space */
-            transform: translate(-50%, -56%) scale(1.03);
-            transition:
-                opacity var(--transition-med),
-                transform 0.45s ease;
-            /* no height animation */
-        }
+    .app-window.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -56%) scale(1);
+    }
 
-        .app-window.is-visible {
-            opacity: 1;
-            pointer-events: auto;
-            transform: translate(-50%, -56%) scale(1);
-        }
+    .app-window.focused {
+      height: 82vh;
+      transform: translate(-50%, -56%) scale(1.03);
+      transition:
+        opacity var(--transition-med),
+        transform 0.45s ease;
+    }
 
-        .window-titlebar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0.6rem 1rem;
-            background: linear-gradient(to right,
-                    rgba(15, 23, 42, 0.95),
-                    rgba(30, 64, 175, 0.85));
-            border-bottom: 1px solid rgba(148, 163, 184, 0.5);
-        }
+    .window-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 1rem;
+      background: linear-gradient(
+        to right,
+        rgba(15, 23, 42, 0.95),
+        rgba(30, 64, 175, 0.85)
+      );
+      border-bottom: 1px solid rgba(148, 163, 184, 0.5);
+    }
 
-        .window-title-left {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-        }
+    .window-title-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
 
-        .window-icon-badge {
-            width: 20px;
-            height: 20px;
-            border-radius: 6px;
-            background: radial-gradient(circle at top left, var(--bg-accent-2), var(--bg-accent-1));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.75rem;
-        }
+    .window-icon-badge {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: radial-gradient(circle at top left, var(--bg-accent-2), var(--bg-accent-1));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+    }
 
-        .window-title {
-            font-size: 0.95rem;
-            font-weight: 500;
-            letter-spacing: 0.02em;
-        }
+    .window-title {
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
 
-        .window-controls {
-            display: flex;
-            gap: 0.4rem;
-        }
+    .window-controls {
+      display: flex;
+      gap: 0.4rem;
+    }
 
-        .window-btn {
-            width: 26px;
-            height: 22px;
-            border-radius: 6px;
-            border: none;
-            background: transparent;
-            color: var(--text-primary);
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: background var(--transition-fast), color var(--transition-fast);
-            font-size: 0.85rem;
-        }
+    .window-btn {
+      width: 26px;
+      height: 22px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition-fast), color var(--transition-fast);
+      font-size: 0.85rem;
+    }
 
-        .window-btn.close-btn:hover {
-            background: #ef4444;
-            color: #fef2f2;
-        }
+    .window-btn.close-btn:hover {
+      background: #ef4444;
+      color: #fef2f2;
+    }
 
-        .window-content {
-            padding: 1.3rem 1.5rem 1.6rem;
-            overflow-y: auto;
-            max-height: calc(82vh - 40px);
-            /* same 84vh minus titlebar */
-            scrollbar-width: thin;
-            scrollbar-color: rgba(148, 163, 184, 0.8) transparent;
-        }
+    .window-content {
+      padding: 1.3rem 1.5rem 1.6rem;
+      overflow-y: auto;
+      max-height: calc(82vh - 40px);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.8) transparent;
+    }
 
-        .window-content::-webkit-scrollbar {
-            width: 6px;
-        }
+    /* Charter app uses an iframe */
+    .window-content--charter {
+      padding: 0;
+      overflow: hidden;
+      max-height: none;
+      height: calc(82vh - 40px); /* fill almost entire window below titlebar */
+    }
 
-        .window-content::-webkit-scrollbar-thumb {
-            background: rgba(148, 163, 184, 0.8);
-            border-radius: 999px;
-        }
+    .charter-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
 
-        .window-content h2 {
-            font-size: 1.3rem;
-            margin-bottom: 0.6rem;
-        }
+    .window-content::-webkit-scrollbar {
+      width: 6px;
+    }
 
-        .window-tagline {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            margin-bottom: 1.1rem;
-        }
+    .window-content::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.8);
+      border-radius: 999px;
+    }
 
-        .window-body-text {
-            font-size: 0.95rem;
-            line-height: 1.6;
-            color: #d1d5db;
-        }
+    .window-content h2 {
+      font-size: 1.3rem;
+      margin-bottom: 0.6rem;
+    }
 
-        .window-body-highlight {
-            margin-top: 1rem;
-            padding: 0.9rem 1rem;
-            border-radius: 12px;
-            background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.1), transparent 70%),
-                rgba(15, 23, 42, 0.85);
-            border: 1px dashed rgba(148, 163, 184, 0.6);
-            font-size: 0.9rem;
-            color: #e5e7eb;
-        }
+    .window-tagline {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.1rem;
+    }
 
-        /* ===========================
+    .window-body-text {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #d1d5db;
+    }
+
+    .window-body-highlight {
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.1), transparent 70%),
+        rgba(15, 23, 42, 0.85);
+      border: 1px dashed rgba(148, 163, 184, 0.6);
+      font-size: 0.9rem;
+      color: #e5e7eb;
+    }
+
+    /* ===========================
        TASKBAR / DOCK
        ============================ */
-        .taskbar {
-            position: fixed;
-            bottom: 60px;
-            left: 0;
-            right: 0;
-            height: 64px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 3;
-            padding: 0.4rem 1rem;
-            pointer-events: none;
-            /* Inner items will re-enable pointer events */
-        }
+    .taskbar {
+      position: fixed;
+      bottom: 60px;
+      left: 0;
+      right: 0;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      padding: 0.4rem 1rem;
+      pointer-events: none;
+    }
 
-        .taskbar-inner {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 1.2rem;
-            padding: 0.5rem 0.9rem;
-            border-radius: 999px;
-            background: var(--taskbar-bg);
-            border: 1px solid var(--taskbar-border);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            box-shadow: 0 18px 50px rgba(15, 23, 42, 0.85);
-            pointer-events: auto;
-        }
+    .taskbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      background: var(--taskbar-bg);
+      border: 1px solid var(--taskbar-border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 18px 50px rgba(15, 23, 42, 0.85);
+      pointer-events: auto;
+    }
 
-        .taskbar-icon {
-            position: relative;
-            width: 46px;
-            height: 46px;
-            border-radius: 16px;
-            border: 1px solid transparent;
-            background: radial-gradient(circle at top left, rgba(248, 250, 252, 0.16), rgba(15, 23, 42, 0.9));
-            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.9);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition:
-                transform var(--transition-fast),
-                box-shadow var(--transition-fast),
-                border-color var(--transition-fast),
-                background var(--transition-fast);
-            color: #f9fafb;
-            font-size: 1.4rem;
-        }
+    .taskbar-icon {
+      position: relative;
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      border: 1px solid transparent;
+      background: radial-gradient(circle at top left, rgba(248, 250, 252, 0.16), rgba(15, 23, 42, 0.9));
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition:
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast),
+        border-color var(--transition-fast),
+        background var(--transition-fast);
+      color: #f9fafb;
+      font-size: 1.4rem;
+    }
 
-        .taskbar-icon:hover {
-            transform: translateY(-2px) scale(1.03);
-            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.95);
-            border-color: rgba(148, 163, 184, 0.9);
-        }
+    .taskbar-icon:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.95);
+      border-color: rgba(148, 163, 184, 0.9);
+    }
 
-        .taskbar-icon.active {
-            border-color: rgba(56, 189, 248, 0.9);
-            box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.75), 0 12px 36px rgba(15, 23, 42, 1);
-            background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.2), rgba(15, 23, 42, 0.95));
-        }
+    .taskbar-icon.active {
+      border-color: rgba(56, 189, 248, 0.9);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.75), 0 12px 36px rgba(15, 23, 42, 1);
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.2), rgba(15, 23, 42, 0.95));
+    }
 
-        .taskbar-icon::after {
-            content: "";
-            position: absolute;
-            bottom: 5px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 7px;
-            height: 4px;
-            border-radius: 999px;
-            background: transparent;
-            transition: background var(--transition-fast), transform var(--transition-fast);
-        }
+    .taskbar-icon::after {
+      content: "";
+      position: absolute;
+      bottom: 5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 7px;
+      height: 4px;
+      border-radius: 999px;
+      background: transparent;
+      transition: background var(--transition-fast), transform var(--transition-fast);
+    }
 
-        .taskbar-icon.active::after {
-            background: var(--accent-color);
-            transform: translateX(-50%) translateY(1px);
-            box-shadow: 0 0 12px rgba(56, 189, 248, 0.9);
-        }
+    .taskbar-icon.active::after {
+      background: var(--accent-color);
+      transform: translateX(-50%) translateY(1px);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.9);
+    }
 
-        /* Optional labels under the dock (for accessibility / clarity) */
-        .taskbar-labels {
-            position: absolute;
-            top: -1.6rem;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 1.3rem;
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            pointer-events: none;
-            opacity: 0.9;
-        }
+    /* Optional labels above the dock */
+    .taskbar-labels {
+      position: absolute;
+      top: -1.6rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 1.3rem;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      pointer-events: none;
+      opacity: 0.9;
+    }
 
-        .taskbar-label {
-            width: 46px;
-            text-align: center;
-            white-space: nowrap;
-        }
+    .taskbar-label {
+      width: 46px;
+      text-align: center;
+      white-space: nowrap;
+    }
 
-        .taskbar-label.active {
-            font-weight: 700;
-            color: #e5f6ff;
-            /* a bit brighter */
-            text-shadow: 0 0 6px rgba(56, 189, 248, 0.7);
-            /* soft glow */
-        }
+    .taskbar-label.active {
+      font-weight: 700;
+      color: #e5f6ff;
+      text-shadow: 0 0 6px rgba(56, 189, 248, 0.7);
+    }
 
-
-        /* ===========================
+    /* ===========================
        RESPONSIVE TWEAKS
        ============================ */
-        @media (max-width: 768px) {
-            .desktop {
-                padding: 1.2rem;
-            }
+    @media (max-width: 768px) {
+      .desktop {
+        padding: 1.2rem;
+      }
 
-            .desktop-header {
-                top: 7%;
-            }
+      .desktop-header {
+        top: 7%;
+      }
 
-            .app-window {
-                width: min(100vw - 1.6rem, 640px);
-                max-height: 70vh;
-            }
+      .app-window {
+        width: min(100vw - 1.6rem, 640px);
+        max-height: 70vh;
+      }
 
-            .window-content {
-                padding: 1.1rem 1.1rem 1.3rem;
-            }
+      .window-content {
+        padding: 1.1rem 1.1rem 1.3rem;
+      }
 
-            .taskbar-inner {
-                gap: 0.8rem;
-            }
+      .taskbar-inner {
+        gap: 0.8rem;
+      }
 
-            .taskbar-icon {
-                width: 40px;
-                height: 40px;
-                border-radius: 14px;
-                font-size: 1.2rem;
-            }
+      .taskbar-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 14px;
+        font-size: 1.2rem;
+      }
 
-            .taskbar-labels {
-                gap: 0.8rem;
-            }
+      .taskbar-labels {
+        gap: 0.8rem;
+      }
 
-            .taskbar-label {
-                width: 40px;
-            }
-        }
+      .taskbar-label {
+        width: 40px;
+      }
+    }
 
-        @media (max-width: 480px) {
-            .desktop-header h1 {
-                font-size: 1.35rem;
-            }
+    @media (max-width: 480px) {
+      .desktop-header h1 {
+        font-size: 1.35rem;
+      }
 
-            .desktop-header h2 {
-                font-size: 0.85rem;
-            }
+      .desktop-header h2 {
+        font-size: 0.85rem;
+      }
 
-            .window-content h2 {
-                font-size: 1.1rem;
-            }
+      .window-content h2 {
+        font-size: 1.1rem;
+      }
 
-            .window-body-text {
-                font-size: 0.9rem;
-            }
-        }
-    </style>
+      .window-body-text {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
 </head>
-
 <body>
-    <div class="desktop">
-        <!-- =========================================
-         MAIN DESKTOP TITLE & AUTHOR TEXT
-         - Update titles/subtitles/text here if needed
-         ========================================== -->
-        <header class="desktop-header">
-            <h1>Help Desk to Analyst<br>···<br>Project Closure</h1>
-            <h2>CIS 4860 · Managing Information Systems · Fall 2025</h2>
+  <div class="desktop">
+    <!-- MAIN DESKTOP TITLE & AUTHOR TEXT -->
+    <header class="desktop-header">
+      <h1>Help Desk to Analyst<br>···<br>Project Closure</h1>
+      <h2>CIS 4860 · Managing Information Systems · Fall 2025</h2>
 
-            <div class="desktop-author-badge">
-                <span class="desktop-author-dot"></span>
-                <span>Giovanni Muñoz</span>
-            </div>
-        </header>
+      <div class="desktop-author-badge">
+        <span class="desktop-author-dot"></span>
+        <span>Giovanni Muñoz</span>
+      </div>
+    </header>
 
-        <!-- Center stage for windows -->
-        <main class="desktop-center">
-            <!-- =========================================
-           APP WINDOWS
-           NOTE:
-           - Each window's content can be edited inside its .window-content.
-           - To add a new app in the future:
-             1) Create a new .app-window block like these with a unique data-app value.
-             2) Add a matching taskbar icon with the same data-app value in the taskbar section.
-           ========================================== -->
-
-            <!-- 1. Project Charter -->
-            <section class="app-window" data-app="project-charter" aria-hidden="true">
-                <div class="window-titlebar">
-                    <div class="window-title-left">
-                        <div class="window-icon-badge">PC</div>
-                        <div class="window-title">Project Charter</div>
-                    </div>
-                    <div class="window-controls">
-                        <button class="window-btn close-btn" aria-label="Close Project Charter window">&times;</button>
-                    </div>
-                </div>
-                <div class="window-content">
-                    <!-- Edit content for PROJECT CHARTER here -->
-                    <div class="window-content" id="charter-window-content">
-                        <p class="window-body-text">
-                            Loading Project Charter...
-                        </p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 2. Status Reports -->
-            <section class="app-window" data-app="status-reports" aria-hidden="true">
-                <div class="window-titlebar">
-                    <div class="window-title-left">
-                        <div class="window-icon-badge">SR</div>
-                        <div class="window-title">Status Reports</div>
-                    </div>
-                    <div class="window-controls">
-                        <button class="window-btn close-btn" aria-label="Close Status Reports window">&times;</button>
-                    </div>
-                </div>
-                <div class="window-content">
-                    <!-- Edit content for STATUS REPORTS here -->
-                    <h2>Status Reports</h2>
-                    <p class="window-tagline">
-                        Periodic check-ins that track progress, risks, and learning reflections over the life of the
-                        project.
-                    </p>
-                    <p class="window-body-text">
-                        <strong>Placeholder text:</strong> This section will contain weekly or milestone-based status
-                        reports
-                        describing what was completed, what is in progress, and what is planned next. It will also
-                        highlight
-                        blockers, risks, and decisions made as the project evolved.
-                    </p>
-
-                    <div class="window-body-highlight">
-                        Consider including:
-                        <ul>
-                            <li>Snapshots of key dates and deliverable progress (e.g., charter, outreach, applications).
-                            </li>
-                            <li>Reflections on how project management concepts from CIS 4860 were applied.</li>
-                            <li>Charts or tables summarizing work completed vs. planned work.</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 3. Project Closure Document -->
-            <section class="app-window" data-app="closure-document" aria-hidden="true">
-                <div class="window-titlebar">
-                    <div class="window-title-left">
-                        <div class="window-icon-badge">CD</div>
-                        <div class="window-title">Project Closure Document</div>
-                    </div>
-                    <div class="window-controls">
-                        <button class="window-btn close-btn"
-                            aria-label="Close Project Closure Document window">&times;</button>
-                    </div>
-                </div>
-                <div class="window-content">
-                    <!-- Edit content for PROJECT CLOSURE DOCUMENT here -->
-                    <h2>Project Closure Document</h2>
-                    <p class="window-tagline">
-                        Final wrap-up of the project, capturing outcomes, lessons learned, and next steps.
-                    </p>
-                    <p class="window-body-text">
-                        <strong>Placeholder text:</strong> This section will contain the formal Project Closure
-                        Document,
-                        summarizing what was delivered, analyzing whether objectives were met, and reflecting on both
-                        successes and areas for improvement.
-                    </p>
-
-                    <div class="window-body-highlight">
-                        You might include:
-                        <ul>
-                            <li>A recap of major deliverables: charter, status reports, STAR stories, and interviews.
-                            </li>
-                            <li>Insights on how this project shaped your path from Help Desk to Analyst.</li>
-                            <li>Action items and recommendations for future iterations of similar projects.</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 4. STAR Stories -->
-            <section class="app-window" data-app="star-stories" aria-hidden="true">
-                <div class="window-titlebar">
-                    <div class="window-title-left">
-                        <div class="window-icon-badge">ST</div>
-                        <div class="window-title">STAR Stories</div>
-                    </div>
-                    <div class="window-controls">
-                        <button class="window-btn close-btn" aria-label="Close STAR Stories window">&times;</button>
-                    </div>
-                </div>
-                <div class="window-content">
-                    <!-- Edit content for STAR STORIES here -->
-                    <h2>STAR Stories</h2>
-                    <p class="window-tagline">
-                        Structured narratives (Situation, Task, Action, Result) that highlight your skills and impact.
-                    </p>
-                    <p class="window-body-text">
-                        <strong>Placeholder text:</strong> This section will collect 3–5 fully written STAR stories that
-                        showcase key experiences—from handling complex support incidents to leading documentation and
-                        analysis
-                        efforts. These stories can be reused in interviews, your LinkedIn profile, and future
-                        applications.
-                    </p>
-
-                    <div class="window-body-highlight">
-                        Suggested STAR themes:
-                        <ul>
-                            <li>Banner 9 rollout and your role in systems analysis and documentation.</li>
-                            <li>Transforming student worker performance through coaching and process improvements.</li>
-                            <li>Using ticket data analytics to better understand Help Desk demand and recurring issues.
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 5. Stakeholder Interview Documentation -->
-            <section class="app-window" data-app="stakeholder-interviews" aria-hidden="true">
-                <div class="window-titlebar">
-                    <div class="window-title-left">
-                        <div class="window-icon-badge">SI</div>
-                        <div class="window-title">Stakeholder Interview Documentation</div>
-                    </div>
-                    <div class="window-controls">
-                        <button class="window-btn close-btn"
-                            aria-label="Close Stakeholder Interview Documentation window">&times;</button>
-                    </div>
-                </div>
-                <div class="window-content">
-                    <!-- Edit content for STAKEHOLDER INTERVIEW DOCUMENTATION here -->
-                    <h2>Stakeholder Interview Documentation</h2>
-                    <p class="window-tagline">
-                        Insights gathered from conversations with stakeholders, mentors, and analysts supporting your
-                        transition.
-                    </p>
-                    <p class="window-body-text">
-                        <strong>Placeholder text:</strong> This section will document stakeholder interviews—such as
-                        discussions
-                        with Business Analysts, IT leaders, and mentors. You can include key quotes, themes, and
-                        takeaways that
-                        influenced the direction of your Help Desk to Analyst journey.
-                    </p>
-
-                    <div class="window-body-highlight">
-                        Consider:
-                        <ul>
-                            <li>Summarizing each interview with goals, questions asked, and actionable advice received.
-                            </li>
-                            <li>Highlighting patterns across stakeholder feedback (skills, mindset, portfolio work).
-                            </li>
-                            <li>Capturing how these insights informed your project decisions and future career steps.
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-        </main>
-    </div>
-
-    <!-- ===========================
-       TASKBAR / DOCK WITH APP ICONS
-       - To add more apps:
-         1) Add a new taskbar-icon with data-app="new-app-id".
-         2) Create a matching .app-window with data-app="new-app-id".
-       ============================ -->
-    <nav class="taskbar" aria-label="Desktop app dock">
-        <div class="taskbar-inner">
-            <!-- Optional labels above the icons -->
-            <div class="taskbar-labels" aria-hidden="true">
-                <div class="taskbar-label" data-app="project-charter">Charter</div>
-                <div class="taskbar-label" data-app="status-reports">Status</div>
-                <div class="taskbar-label" data-app="closure-document">Closure</div>
-                <div class="taskbar-label" data-app="star-stories">STAR</div>
-                <div class="taskbar-label" data-app="stakeholder-interviews">Interviews</div>
-            </div>
-
-
-            <!-- App icons -->
-            <button class="taskbar-icon" data-app="project-charter" aria-label="Open Project Charter app">
-                📜
-            </button>
-            <button class="taskbar-icon" data-app="status-reports" aria-label="Open Status Reports app">
-                📊
-            </button>
-            <button class="taskbar-icon" data-app="closure-document" aria-label="Open Project Closure Document app">
-                📁
-            </button>
-            <button class="taskbar-icon" data-app="star-stories" aria-label="Open STAR Stories app">
-                ⭐
-            </button>
-            <button class="taskbar-icon" data-app="stakeholder-interviews"
-                aria-label="Open Stakeholder Interview Documentation app">
-                🗣️
-            </button>
+    <!-- Center stage for windows -->
+    <main class="desktop-center">
+      <!-- 1. Project Charter -->
+      <section class="app-window" data-app="project-charter" aria-hidden="true">
+        <div class="window-titlebar">
+          <div class="window-title-left">
+            <div class="window-icon-badge">PC</div>
+            <div class="window-title">Project Charter</div>
+          </div>
+          <div class="window-controls">
+            <button class="window-btn close-btn" aria-label="Close Project Charter window">&times;</button>
+          </div>
         </div>
-    </nav>
+        <div class="window-content window-content--charter">
+          <iframe
+            src="https://gmunoz58.github.io/ProjectCharter_HelpDesk2Analyst/"
+            class="charter-frame"
+            title="Project Charter – Help Desk to Analyst"
+          ></iframe>
+        </div>
+      </section>
 
-    <!-- ===========================
-       JAVASCRIPT INTERACTION LOGIC
-       - Handles:
-         * Opening and closing windows
-         * Active state of taskbar icons
-         * Ensuring only one window is visible at a time
-       ============================ -->
-    <script>
-        (function () {
-            // Cache DOM elements
-            const appWindows = Array.from(document.querySelectorAll(".app-window"));
-            const taskbarIcons = Array.from(document.querySelectorAll(".taskbar-icon"));
-            const closeButtons = Array.from(document.querySelectorAll(".window-btn.close-btn"));
-            const taskbarLabels = Array.from(document.querySelectorAll(".taskbar-label"));
-            const desktopHeader = document.querySelector(".desktop-header");
-            const desktop = document.querySelector(".desktop");
+      <!-- 2. Status Reports -->
+      <section class="app-window" data-app="status-reports" aria-hidden="true">
+        <div class="window-titlebar">
+          <div class="window-title-left">
+            <div class="window-icon-badge">SR</div>
+            <div class="window-title">Status Reports</div>
+          </div>
+          <div class="window-controls">
+            <button class="window-btn close-btn" aria-label="Close Status Reports window">&times;</button>
+          </div>
+        </div>
+        <div class="window-content">
+          <h2>Status Reports</h2>
+          <p class="window-tagline">
+            Periodic check-ins that track progress, risks, and learning reflections over the life of the project.
+          </p>
+          <p class="window-body-text">
+            <strong>Placeholder text:</strong> This section will contain weekly or milestone-based status reports
+            describing what was completed, what is in progress, and what is planned next. It will also highlight
+            blockers, risks, and decisions made as the project evolved.
+          </p>
 
+          <div class="window-body-highlight">
+            Consider including:
+            <ul>
+              <li>Snapshots of key dates and deliverable progress (e.g., charter, outreach, applications).</li>
+              <li>Reflections on how project management concepts from CIS 4860 were applied.</li>
+              <li>Charts or tables summarizing work completed vs. planned work.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
-            const charterContainer = document.getElementById("charter-window-content");
-            let charterLoaded = false;
+      <!-- 3. Project Closure Document -->
+      <section class="app-window" data-app="closure-document" aria-hidden="true">
+        <div class="window-titlebar">
+          <div class="window-title-left">
+            <div class="window-icon-badge">CD</div>
+            <div class="window-title">Project Closure Document</div>
+          </div>
+          <div class="window-controls">
+            <button class="window-btn close-btn" aria-label="Close Project Closure Document window">&times;</button>
+          </div>
+        </div>
+        <div class="window-content">
+          <h2>Project Closure Document</h2>
+          <p class="window-tagline">
+            Final wrap-up of the project, capturing outcomes, lessons learned, and next steps.
+          </p>
+          <p class="window-body-text">
+            <strong>Placeholder text:</strong> This section will contain the formal Project Closure Document,
+            summarizing what was delivered, analyzing whether objectives were met, and reflecting on both successes
+            and areas for improvement.
+          </p>
 
+          <div class="window-body-highlight">
+            You might include:
+            <ul>
+              <li>A recap of major deliverables: charter, status reports, STAR stories, and interviews.</li>
+              <li>Insights on how this project shaped your path from Help Desk to Analyst.</li>
+              <li>Action items and recommendations for future iterations of similar projects.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
+      <!-- 4. STAR Stories -->
+      <section class="app-window" data-app="star-stories" aria-hidden="true">
+        <div class="window-titlebar">
+          <div class="window-title-left">
+            <div class="window-icon-badge">ST</div>
+            <div class="window-title">STAR Stories</div>
+          </div>
+          <div class="window-controls">
+            <button class="window-btn close-btn" aria-label="Close STAR Stories window">&times;</button>
+          </div>
+        </div>
+        <div class="window-content">
+          <h2>STAR Stories</h2>
+          <p class="window-tagline">
+            Structured narratives (Situation, Task, Action, Result) that highlight your skills and impact.
+          </p>
+          <p class="window-body-text">
+            <strong>Placeholder text:</strong> This section will collect 3–5 fully written STAR stories that showcase
+            key experiences—from handling complex support incidents to leading documentation and analysis efforts.
+            These stories can be reused in interviews, your LinkedIn profile, and future applications.
+          </p>
 
-            function loadCharterContent() {
-                if (charterLoaded || !charterContainer) return;
+          <div class="window-body-highlight">
+            Suggested STAR themes:
+            <ul>
+              <li>Banner 9 rollout and your role in systems analysis and documentation.</li>
+              <li>Transforming student worker performance through coaching and process improvements.</li>
+              <li>Using ticket data analytics to better understand Help Desk demand and recurring issues.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
-                fetch("charter_test.html")  // same folder as index.html
-                    .then((response) => {
-                        if (!response.ok) {
-                            throw new Error("Network response was not ok");
-                        }
-                        return response.text();
-                    })
-                    .then((html) => {
-                        charterContainer.innerHTML = html;
-                        charterLoaded = true;
-                    })
-                    .catch((error) => {
-                        console.error("Error loading charter content:", error);
-                        charterContainer.innerHTML = `
-        <p class="window-body-text">
-          Sorry, the Project Charter content could not be loaded right now.
-        </p>`;
-                    });
-            }
+      <!-- 5. Stakeholder Interview Documentation -->
+      <section class="app-window" data-app="stakeholder-interviews" aria-hidden="true">
+        <div class="window-titlebar">
+          <div class="window-title-left">
+            <div class="window-icon-badge">SI</div>
+            <div class="window-title">Stakeholder Interview Documentation</div>
+          </div>
+          <div class="window-controls">
+            <button class="window-btn close-btn" aria-label="Close Stakeholder Interview Documentation window">&times;</button>
+          </div>
+        </div>
+        <div class="window-content">
+          <h2>Stakeholder Interview Documentation</h2>
+          <p class="window-tagline">
+            Insights gathered from conversations with stakeholders, mentors, and analysts supporting your transition.
+          </p>
+          <p class="window-body-text">
+            <strong>Placeholder text:</strong> This section will document stakeholder interviews—such as discussions
+            with Business Analysts, IT leaders, and mentors. You can include key quotes, themes, and takeaways that
+            influenced the direction of your Help Desk to Analyst journey.
+          </p>
 
+          <div class="window-body-highlight">
+            Consider:
+            <ul>
+              <li>Summarizing each interview with goals, questions asked, and actionable advice received.</li>
+              <li>Highlighting patterns across stakeholder feedback (skills, mindset, portfolio work).</li>
+              <li>Capturing how these insights informed your project decisions and future career steps.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
 
+  <!-- TASKBAR / DOCK -->
+  <nav class="taskbar" aria-label="Desktop app dock">
+    <div class="taskbar-inner">
+      <div class="taskbar-labels" aria-hidden="true">
+        <div class="taskbar-label" data-app="project-charter">Charter</div>
+        <div class="taskbar-label" data-app="status-reports">Status</div>
+        <div class="taskbar-label" data-app="closure-document">Closure</div>
+        <div class="taskbar-label" data-app="star-stories">STAR</div>
+        <div class="taskbar-label" data-app="stakeholder-interviews">Interviews</div>
+      </div>
 
-            /**
-             * Hide all app windows and clear active states on icons.
-             */
-            function resetAllApps() {
-                appWindows.forEach((win) => {
-                    win.classList.remove("is-visible", "focused");
-                    win.setAttribute("aria-hidden", "true");
-                });
+      <button class="taskbar-icon" data-app="project-charter" aria-label="Open Project Charter app">📜</button>
+      <button class="taskbar-icon" data-app="status-reports" aria-label="Open Status Reports app">📊</button>
+      <button class="taskbar-icon" data-app="closure-document" aria-label="Open Project Closure Document app">📁</button>
+      <button class="taskbar-icon" data-app="star-stories" aria-label="Open STAR Stories app">⭐</button>
+      <button class="taskbar-icon" data-app="stakeholder-interviews" aria-label="Open Stakeholder Interview Documentation app">🗣️</button>
+    </div>
+  </nav>
 
-                taskbarIcons.forEach((icon) => icon.classList.remove("active"));
-                taskbarLabels.forEach((label) => label.classList.remove("active"));
+  <!-- INTERACTION LOGIC -->
+  <script>
+    (function () {
+      const appWindows   = Array.from(document.querySelectorAll(".app-window"));
+      const taskbarIcons = Array.from(document.querySelectorAll(".taskbar-icon"));
+      const closeButtons = Array.from(document.querySelectorAll(".window-btn.close-btn"));
+      const taskbarLabels = Array.from(document.querySelectorAll(".taskbar-label"));
+      const desktopHeader = document.querySelector(".desktop-header");
+      const desktop       = document.querySelector(".desktop");
 
-                // NEW: restore desktop to normal
-                desktopHeader.classList.remove("dimmed");
-                desktop.classList.remove("dimmed");
-            }
+      function resetAllApps() {
+        appWindows.forEach((win) => {
+          win.classList.remove("is-visible", "focused");
+          win.setAttribute("aria-hidden", "true");
+        });
 
-            /**
-             * Open a specific app window by its data-app id.
-             * @param {string} appId
-             */
-            function openApp(appId) {
-                resetAllApps();
+        taskbarIcons.forEach((icon) => icon.classList.remove("active"));
+        taskbarLabels.forEach((label) => label.classList.remove("active"));
 
-                // If user is opening the Project Charter app, load external content (once)
-                if (appId === "project-charter") {
-                    loadCharterContent();
-                }
+        desktopHeader.classList.remove("dimmed");
+        desktop.classList.remove("dimmed");
+      }
 
-                const win = appWindows.find((w) => w.dataset.app === appId);
-                const icon = taskbarIcons.find((i) => i.dataset.app === appId);
-                const label = taskbarLabels.find((l) => l.dataset.app === appId);
+      function openApp(appId) {
+        resetAllApps();
 
-                if (win) {
-                    win.classList.add("is-visible");
+        const win   = appWindows.find((w) => w.dataset.app === appId);
+        const icon  = taskbarIcons.find((i) => i.dataset.app === appId);
+        const label = taskbarLabels.find((l) => l.dataset.app === appId);
 
-                    // Delay adding focus so it animates AFTER fade begins
-                    setTimeout(() => win.classList.add("focused"), 10);
+        if (win) {
+          win.classList.add("is-visible");
+          setTimeout(() => win.classList.add("focused"), 10);
+          win.setAttribute("aria-hidden", "false");
+        }
 
-                    win.setAttribute("aria-hidden", "false");
-                }
+        if (icon)  icon.classList.add("active");
+        if (label) label.classList.add("active");
 
-                if (icon) icon.classList.add("active");
-                if (label) label.classList.add("active");
+        desktopHeader.classList.add("dimmed");
+        desktop.classList.add("dimmed");
+      }
 
-                // NEW: dim desktop + header
-                desktopHeader.classList.add("dimmed");
-                desktop.classList.add("dimmed");
-            }
+      function closeApp(windowEl) {
+        const appId = windowEl.dataset.app;
 
+        windowEl.classList.remove("is-visible");
+        windowEl.setAttribute("aria-hidden", "true");
 
-            /**
-             * Close the app window associated with a close button.
-             * @param {HTMLElement} windowEl
-             */
-            function closeApp(windowEl) {
-                const appId = windowEl.dataset.app;
+        const icon  = taskbarIcons.find((i) => i.dataset.app === appId);
+        const label = taskbarLabels.find((l) => l.dataset.app === appId);
 
-                // 1. Start fade-out by removing ONLY is-visible (opacity goes 1 -> 0)
-                windowEl.classList.remove("is-visible");
-                windowEl.setAttribute("aria-hidden", "true");
+        if (icon)  icon.classList.remove("active");
+        if (label) label.classList.remove("active");
 
-                const icon = taskbarIcons.find((i) => i.dataset.app === appId);
-                const label = taskbarLabels.find((l) => l.dataset.app === appId);
+        desktopHeader.classList.remove("dimmed");
+        desktop.classList.remove("dimmed");
 
-                if (icon) icon.classList.remove("active");
-                if (label) label.classList.remove("active");
+        setTimeout(() => {
+          windowEl.classList.remove("focused");
+        }, 300);
+      }
 
-                desktopHeader.classList.remove("dimmed");
-                desktop.classList.remove("dimmed");
+      taskbarIcons.forEach((icon) => {
+        icon.addEventListener("click", () => {
+          const appId = icon.dataset.app;
+          const alreadyActive = icon.classList.contains("active");
+          const appWindow = appWindows.find((w) => w.dataset.app === appId);
 
-                // 2. After the opacity transition is done, clear focused + any leftover state
-                setTimeout(() => {
-                    windowEl.classList.remove("focused");
-                }, 300); // match your transition duration (0.3s / 0.45s)
-            }
+          if (alreadyActive && appWindow) {
+            closeApp(appWindow);
+          } else {
+            openApp(appId);
+          }
+        });
+      });
 
+      closeButtons.forEach((btn) => {
+        btn.addEventListener("click", (event) => {
+          const windowEl = event.target.closest(".app-window");
+          if (windowEl) closeApp(windowEl);
+        });
+      });
 
-            // Attach click handlers to taskbar icons
-            taskbarIcons.forEach((icon) => {
-                icon.addEventListener("click", () => {
-                    const appId = icon.dataset.app;
-                    const alreadyActive = icon.classList.contains("active");
-                    const appWindow = appWindows.find((w) => w.dataset.app === appId);
-
-                    if (alreadyActive && appWindow) {
-                        // Smooth close of just this window
-                        closeApp(appWindow);
-                    } else {
-                        // Open the requested app (this calls resetAllApps internally)
-                        openApp(appId);
-                    }
-                });
-            });
-
-
-            // Attach click handlers to window close buttons
-            closeButtons.forEach((btn) => {
-                btn.addEventListener("click", (event) => {
-                    const windowEl = event.target.closest(".app-window");
-                    if (windowEl) {
-                        closeApp(windowEl);
-                    }
-                });
-            });
-
-            // OPTIONAL: You can auto-open a default app on page load by uncommenting this line:
-            // openApp("project-charter");
-        })();
-    </script>
+      // Optionally auto-open a default app:
+      // openApp("project-charter");
+    })();
+  </script>
 </body>
-
 </html>
