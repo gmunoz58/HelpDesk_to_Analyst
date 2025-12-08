@@ -519,26 +519,10 @@
                 </div>
                 <div class="window-content">
                     <!-- Edit content for PROJECT CHARTER here -->
-                    <h2>Project Charter</h2>
-                    <p class="window-tagline">
-                        High-level definition of the project that frames scope, objectives, and constraints.
-                    </p>
-                    <p class="window-body-text">
-                        <strong>Placeholder text:</strong> This section will contain the detailed Project Charter,
-                        including
-                        the project background, scope statement, objectives, deliverables, stakeholders, high-level
-                        risks,
-                        and key constraints that shaped the <em>Help Desk to Analyst - Project Closure</em> initiative.
-                    </p>
-
-                    <div class="window-body-highlight">
-                        When you are ready to finalize your documentation, you can:
-                        <ul>
-                            <li>Summarize the project purpose and alignment with CIS 4860 course outcomes.</li>
-                            <li>Detail the transition from Help Desk Associate to Business/Data Analyst as a guided
-                                project.</li>
-                            <li>Capture success criteria, timeline, and major milestones.</li>
-                        </ul>
+                    <div class="window-content" id="charter-window-content">
+                        <p class="window-body-text">
+                            Loading Project Charter...
+                        </p>
                     </div>
                 </div>
             </section>
@@ -753,6 +737,37 @@
             const desktopHeader = document.querySelector(".desktop-header");
             const desktop = document.querySelector(".desktop");
 
+
+            const charterContainer = document.getElementById("charter-window-content");
+            let charterLoaded = false;
+
+
+
+            function loadCharterContent() {
+                if (charterLoaded || !charterContainer) return;
+
+                fetch("charter_test.html")  // same folder as index.html
+                    .then((response) => {
+                        if (!response.ok) {
+                            throw new Error("Network response was not ok");
+                        }
+                        return response.text();
+                    })
+                    .then((html) => {
+                        charterContainer.innerHTML = html;
+                        charterLoaded = true;
+                    })
+                    .catch((error) => {
+                        console.error("Error loading charter content:", error);
+                        charterContainer.innerHTML = `
+        <p class="window-body-text">
+          Sorry, the Project Charter content could not be loaded right now.
+        </p>`;
+                    });
+            }
+
+
+
             /**
              * Hide all app windows and clear active states on icons.
              */
@@ -776,6 +791,11 @@
              */
             function openApp(appId) {
                 resetAllApps();
+
+                // If user is opening the Project Charter app, load external content (once)
+                if (appId === "project-charter") {
+                    loadCharterContent();
+                }
 
                 const win = appWindows.find((w) => w.dataset.app === appId);
                 const icon = taskbarIcons.find((i) => i.dataset.app === appId);
