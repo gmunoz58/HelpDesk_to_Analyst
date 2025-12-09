@@ -175,11 +175,11 @@
                 transform var(--transition-med);
         }
 
-        .window-content > * {
-  max-width: 960px;
-  margin-left: auto;
-  margin-right: auto;
-}
+        .window-content>* {
+            max-width: 960px;
+            margin-left: auto;
+            margin-right: auto;
+        }
 
         .app-window.is-visible {
             opacity: 1;
@@ -316,69 +316,490 @@
         }
 
 
+        /* ================================
+   PROJECT CLOSURE DOCUMENT STYLES
+   ================================ */
 
-        
-/* INTERVIEW CARDS */
-.interview-card {
-  margin-top: 1.4rem;
-  padding: 1rem 1.15rem 1.2rem;
-  border-radius: 14px;
-  background:
-    radial-gradient(circle at top left, rgba(56, 189, 248, 0.10), transparent 70%),
-    rgba(15, 23, 42, 0.92);
-  border: 1px solid rgba(148, 163, 184, 0.65);
-  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.9);
-}
+        .closure-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
 
-.interview-title {
-  font-size: 1rem;
-  font-weight: 600;
-  margin-bottom: 0.25rem;
-}
+        .closure-section {
+            margin-bottom: 1.3rem;
+            padding: 0.95rem 1.1rem 1.1rem;
+            border-radius: 14px;
+            background:
+                radial-gradient(circle at top left, rgba(56, 189, 248, 0.08), transparent 70%),
+                rgba(15, 23, 42, 0.96);
+            border: 1px solid rgba(148, 163, 184, 0.7);
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.9);
+        }
 
-.interview-meta {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  margin-bottom: 0.6rem;
-}
+        .closure-section h3 {
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
+        }
 
-/* Video wrapper stays responsive */
-.video-wrapper {
-  margin: 0.75rem 0 0.75rem;
-  width: 100%;
-  max-width: 720px;
-  aspect-ratio: 16 / 9;
-  border-radius: 12px;
-  overflow: hidden;
-  background: #020617;
-}
+        .closure-section p {
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin-bottom: 0.4rem;
+        }
 
-.video-wrapper iframe {
-  width: 100%;
-  height: 100%;
-  border: none;
-  display: block;
-}
+        .closure-section ul {
+            margin: 0.2rem 0 0;
+            padding-left: 1.1rem;
+            font-size: 0.9rem;
+        }
 
-.interview-takeaways {
-  margin-top: 0.5rem;
-  font-size: 0.9rem;
-}
+        .closure-section li {
+            margin-bottom: 0.2rem;
+        }
 
-.interview-takeaways h4 {
-  font-size: 0.9rem;
-  margin-bottom: 0.2rem;
-  font-weight: 600;
-}
+        /* Deliverables list styling */
+        .closure-deliverables-list {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 0.35rem;
+        }
 
-.interview-takeaways ul {
-  padding-left: 1.1rem;
-  margin: 0.1rem 0 0;
-}
+        .closure-deliverable-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
 
-.interview-takeaways li {
-  margin-bottom: 0.2rem;
-}
+        .closure-deliverable-icon {
+            width: 22px;
+            height: 22px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            background:
+                radial-gradient(circle at top left, rgba(168, 85, 247, 0.5), rgba(56, 189, 248, 0.5));
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.9);
+        }
+
+        .closure-deliverable-text {
+            flex: 1;
+            font-size: 0.9rem;
+        }
+
+        /* Small badge row for outcomes */
+        .closure-outcomes-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            margin-top: 0.35rem;
+        }
+
+        .closure-outcome-tag {
+            font-size: 0.75rem;
+            padding: 0.14rem 0.55rem;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.7);
+            background: rgba(15, 23, 42, 0.95);
+            color: var(--text-muted);
+        }
+
+
+
+        /* ================================
+   STATUS REPORTS / DASHBOARD
+   ================================ */
+
+        .status-intro {
+            margin-bottom: 1.1rem;
+        }
+
+        .status-intro p {
+            max-width: 960px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* KPI summary cards (Done / In Progress / Not Started) */
+        .status-kpis {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin: 0.5rem 0 1rem;
+        }
+
+        .status-kpi-card {
+            flex: 1 1 150px;
+            min-width: 150px;
+            padding: 0.8rem 0.9rem;
+            border-radius: 14px;
+            background:
+                radial-gradient(circle at top left, rgba(56, 189, 248, 0.10), transparent 70%),
+                rgba(15, 23, 42, 0.98);
+            border: 1px solid rgba(148, 163, 184, 0.7);
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.9);
+        }
+
+        .status-kpi-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .status-kpi-value {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        /* Progress bars section */
+        .progress-section {
+            margin-bottom: 1.2rem;
+        }
+
+        .progress-section h3 {
+            font-size: 0.95rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .progress-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .progress-item {
+            font-size: 0.85rem;
+        }
+
+        .progress-label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.12rem;
+        }
+
+        .progress-label {
+            color: var(--text-primary);
+        }
+
+        .progress-percent {
+            color: var(--text-muted);
+            font-size: 0.78rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(31, 41, 55, 0.9);
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--bg-accent-2), var(--bg-accent-1));
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+            transition: width 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+
+        /* Reflection block */
+        .status-reflection {
+            margin-top: 0.9rem;
+            padding: 0.9rem 1.05rem 1rem;
+            border-radius: 14px;
+            background:
+                radial-gradient(circle at top left, rgba(168, 85, 247, 0.08), transparent 70%),
+                rgba(15, 23, 42, 0.96);
+            border: 1px dashed rgba(148, 163, 184, 0.8);
+            font-size: 0.9rem;
+        }
+
+        .status-reflection h3 {
+            font-size: 0.95rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .status-reflection p {
+            margin-bottom: 0.4rem;
+            line-height: 1.6;
+        }
+
+        .status-reflection ul {
+            padding-left: 1.1rem;
+            margin: 0.1rem 0 0;
+        }
+
+        .status-reflection li {
+            margin-bottom: 0.18rem;
+        }
+
+        /* Accordion for detailed task list */
+        .status-accordion {
+            margin-top: 1.1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .status-accordion-item {
+            border-radius: 14px;
+            background:
+                radial-gradient(circle at top left, rgba(15, 23, 42, 0.5), transparent 70%),
+                rgba(15, 23, 42, 0.98);
+            border: 1px solid rgba(75, 85, 99, 0.9);
+            overflow: hidden;
+        }
+
+        .status-accordion-header {
+            width: 100%;
+            padding: 0.6rem 0.8rem;
+            background: transparent;
+            border: none;
+            color: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .status-accordion-title {
+            font-weight: 500;
+        }
+
+        .status-accordion-meta {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-left: 0.4rem;
+        }
+
+        .status-accordion-chevron {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            transition: transform 0.2s ease;
+        }
+
+        .status-accordion-item.open .status-accordion-chevron {
+            transform: rotate(90deg);
+        }
+
+        .status-accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.25s ease;
+        }
+
+        .status-accordion-body-inner {
+            padding: 0 0.9rem 0.6rem;
+        }
+
+        .status-task-list {
+            list-style: none;
+            margin: 0;
+            padding-left: 0;
+            font-size: 0.85rem;
+        }
+
+        .status-task-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.18rem 0;
+        }
+
+        .status-task-name {
+            flex: 1;
+        }
+
+        .status-task-badge {
+            font-size: 0.72rem;
+            padding: 0.1rem 0.5rem;
+            border-radius: 999px;
+            border: 1px solid;
+            white-space: nowrap;
+        }
+
+        /* Badge color variants */
+        .status-task-badge.done {
+            border-color: #16a34a;
+            background: rgba(22, 163, 74, 0.18);
+            color: #bbf7d0;
+        }
+
+        .status-task-badge.in-progress {
+            border-color: #f59e0b;
+            background: rgba(245, 158, 11, 0.16);
+            color: #fef3c7;
+        }
+
+        .status-task-badge.not-started {
+            border-color: #6b7280;
+            background: rgba(31, 41, 55, 0.9);
+            color: #e5e7eb;
+        }
+
+        /* Keep content nicely centered */
+        .status-window-inner {
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+
+
+
+        /* ================
+   STAR STORY CARDS
+   ================ */
+
+        .star-stories-intro {
+            margin-bottom: 1.1rem;
+        }
+
+        .star-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+            margin-top: 0.6rem;
+        }
+
+        /* Each STAR card */
+        .star-card {
+            padding: 1rem 1.15rem 1.2rem;
+            border-radius: 14px;
+            background:
+                radial-gradient(circle at top left, rgba(168, 85, 247, 0.08), transparent 70%),
+                rgba(15, 23, 42, 0.96);
+            border: 1px solid rgba(148, 163, 184, 0.6);
+            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.9);
+        }
+
+        /* Title + skill tags */
+        .star-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+        }
+
+        .star-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            margin-bottom: 0.7rem;
+            font-size: 0.8rem;
+        }
+
+        .star-tag {
+            padding: 0.14rem 0.55rem;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.7);
+            color: var(--text-muted);
+        }
+
+        /* Two-column STAR layout */
+        .star-body {
+            font-size: 0.9rem;
+        }
+
+        .star-body dl {
+            margin: 0;
+            display: grid;
+            grid-template-columns: minmax(80px, 110px) 1fr;
+            column-gap: 0.9rem;
+            row-gap: 0.35rem;
+        }
+
+        /* Labels: Situation / Task / Action / Result */
+        .star-body dt {
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.78rem;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* Content text */
+        .star-body dd {
+            margin: 0;
+            line-height: 1.5;
+            color: #e5e7eb;
+        }
+
+        /* Keep line length comfortable inside windows */
+        .window-content>* {
+            max-width: 960px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+
+
+        /* INTERVIEW CARDS */
+        .interview-card {
+            margin-top: 1.4rem;
+            padding: 1rem 1.15rem 1.2rem;
+            border-radius: 14px;
+            background:
+                radial-gradient(circle at top left, rgba(56, 189, 248, 0.10), transparent 70%),
+                rgba(15, 23, 42, 0.92);
+            border: 1px solid rgba(148, 163, 184, 0.65);
+            box-shadow: 0 14px 40px rgba(15, 23, 42, 0.9);
+        }
+
+        .interview-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .interview-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.6rem;
+        }
+
+        /* Video wrapper stays responsive */
+        .video-wrapper {
+            margin: 0.75rem 0 0.75rem;
+            width: 100%;
+            max-width: 720px;
+            aspect-ratio: 16 / 9;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #020617;
+        }
+
+        .video-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        .interview-takeaways {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .interview-takeaways h4 {
+            font-size: 0.9rem;
+            margin-bottom: 0.2rem;
+            font-weight: 600;
+        }
+
+        .interview-takeaways ul {
+            padding-left: 1.1rem;
+            margin: 0.1rem 0 0;
+        }
+
+        .interview-takeaways li {
+            margin-bottom: 0.2rem;
+        }
 
         /* ===========================
        TASKBAR / DOCK
@@ -594,31 +1015,425 @@
                         <button class="window-btn close-btn" aria-label="Close Status Reports window">&times;</button>
                     </div>
                 </div>
-                <div class="window-content">
-                    <h2>Status Reports</h2>
-                    <p class="window-tagline">
-                        Periodic check-ins that track progress, risks, and learning reflections over the life of the
-                        project.
-                    </p>
-                    <p class="window-body-text">
-                        <strong>Placeholder text:</strong> This section will contain weekly or milestone-based status
-                        reports
-                        describing what was completed, what is in progress, and what is planned next. It will also
-                        highlight
-                        blockers, risks, and decisions made as the project evolved.
-                    </p>
 
-                    <div class="window-body-highlight">
-                        Consider including:
-                        <ul>
-                            <li>Snapshots of key dates and deliverable progress (e.g., charter, outreach, applications).
-                            </li>
-                            <li>Reflections on how project management concepts from CIS 4860 were applied.</li>
-                            <li>Charts or tables summarizing work completed vs. planned work.</li>
-                        </ul>
+                <div class="window-content">
+                    <div class="status-window-inner">
+                        <h2>Status & Progress Overview</h2>
+
+                        <!-- Intro -->
+                        <div class="status-intro">
+                            <p class="window-tagline">
+                                Instead of weekly status reports, this section summarizes the project through key
+                                deliverables, task completion, and a reflection on how I actually worked: task-focused,
+                                momentum-driven, and evolving toward more structured project management habits.
+                            </p>
+                            <p class="window-body-text">
+                                The table of deliverables, tasks, and status below feeds this dashboard. It shows where
+                                progress is complete, where work is ongoing, and what remains to fully close out the
+                                <em>Help Desk to Analyst – Project Closure</em> project.
+                            </p>
+                        </div>
+
+                        <!-- KPI cards -->
+                        <div class="status-kpis">
+                            <article class="status-kpi-card">
+                                <div class="status-kpi-label">Completed Tasks</div>
+                                <div class="status-kpi-value">31</div>
+                            </article>
+                            <article class="status-kpi-card">
+                                <div class="status-kpi-label">In Progress</div>
+                                <div class="status-kpi-value">9</div>
+                            </article>
+                            <article class="status-kpi-card">
+                                <div class="status-kpi-label">Not Started</div>
+                                <div class="status-kpi-value">7</div>
+                            </article>
+                        </div>
+
+                        <!-- Progress bars -->
+                        <section class="progress-section">
+                            <h3>Overall Project Progress</h3>
+                            <div class="progress-list">
+                                <!-- Overall -->
+                                <div class="progress-item">
+                                    <div class="progress-label-row">
+                                        <span class="progress-label">Overall Completion</span>
+                                        <span class="progress-percent">66%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-bar-fill" data-percent="66"></div>
+                                    </div>
+                                </div>
+
+                                <!-- By deliverable / section -->
+                                <div class="progress-item">
+                                    <div class="progress-label-row">
+                                        <span class="progress-label">Project Charter</span>
+                                        <span class="progress-percent">100%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-bar-fill" data-percent="100"></div>
+                                    </div>
+                                </div>
+
+                                <div class="progress-item">
+                                    <div class="progress-label-row">
+                                        <span class="progress-label">Deliverable 1 – Experience & Skills
+                                            Documentation</span>
+                                        <span class="progress-percent">100%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-bar-fill" data-percent="100"></div>
+                                    </div>
+                                </div>
+
+                                <div class="progress-item">
+                                    <div class="progress-label-row">
+                                        <span class="progress-label">Deliverable 2 – LinkedIn Profile
+                                            Optimization</span>
+                                        <span class="progress-percent">75%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-bar-fill" data-percent="75"></div>
+                                    </div>
+                                </div>
+
+                                <div class="progress-item">
+                                    <div class="progress-label-row">
+                                        <span class="progress-label">Deliverable 3 – Targeted Networking &
+                                            Research</span>
+                                        <span class="progress-percent">63%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-bar-fill" data-percent="63"></div>
+                                    </div>
+                                </div>
+
+                                <div class="progress-item">
+                                    <div class="progress-label-row">
+                                        <span class="progress-label">Deliverable 4 – Informational Outreach &
+                                            Insights</span>
+                                        <span class="progress-percent">33%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-bar-fill" data-percent="33"></div>
+                                    </div>
+                                </div>
+
+                                <div class="progress-item">
+                                    <div class="progress-label-row">
+                                        <span class="progress-label">Deliverable 5 – Tailored Resume & Cover
+                                            Letter</span>
+                                        <span class="progress-percent">50%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-bar-fill" data-percent="50"></div>
+                                    </div>
+                                </div>
+
+                                <div class="progress-item">
+                                    <div class="progress-label-row">
+                                        <span class="progress-label">Deliverable 6 – Analyst Job Applications</span>
+                                        <span class="progress-percent">20%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-bar-fill" data-percent="20"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Reflection -->
+                        <section class="status-reflection">
+                            <h3>Reflection on Work Style & Documentation</h3>
+                            <p>
+                                Throughout this project, my natural style was to focus on <strong>doing the
+                                    work</strong>:
+                                building features, writing content, and checking off tasks once they were complete. I
+                                did
+                                not maintain formal weekly status reports, which is different from how many project
+                                management frameworks operate.
+                            </p>
+                            <p>
+                                This momentum-driven approach helped me make tangible progress quickly, but it also
+                                showed
+                                me an area for growth: adding lightweight, regular documentation so that progress is
+                                easier to track, share, and communicate with stakeholders.
+                            </p>
+                            <p>
+                                Going forward, I plan to balance my bias toward action with simple status habits, such
+                                as
+                                short milestone notes or periodic summaries. This project made it clear that good
+                                project
+                                management is not just about getting work done, but also about making that progress
+                                visible.
+                            </p>
+
+                            <h3>Key Project Insights</h3>
+                            <ul>
+                                <li>
+                                    Visual, interactive deliverables (like this desktop-style site) communicate progress
+                                    more powerfully than static documents alone.
+                                </li>
+                                <li>
+                                    Stakeholder interviews and real-world advice from PMs reshaped how I framed this
+                                    project,
+                                    not just how I executed it.
+                                </li>
+                                <li>
+                                    Translating everyday Help Desk work into STAR stories revealed how much of it
+                                    already
+                                    maps to project management and analyst skills.
+                                </li>
+                                <li>
+                                    Even without weekly reports, pausing to reflect at the deliverable level
+                                    strengthened
+                                    the final closure narrative.
+                                </li>
+                            </ul>
+                        </section>
+
+                        <!-- Accordion: Detailed task list -->
+                        <section class="status-accordion" aria-label="Detailed task status by deliverable">
+                            <!-- Project Charter -->
+                            <article class="status-accordion-item">
+                                <button class="status-accordion-header status-accordion-header" type="button"
+                                    aria-expanded="false">
+                                    <span>
+                                        <span class="status-accordion-title">Project Charter</span>
+                                        <span class="status-accordion-meta">9 / 9 tasks complete</span>
+                                    </span>
+                                    <span class="status-accordion-chevron">▶</span>
+                                </button>
+                                <div class="status-accordion-body" hidden>
+                                    <div class="status-accordion-body-inner">
+                                        <ul class="status-task-list">
+                                            <li><span class="status-task-name">Overview</span><span
+                                                    class="status-task-badge done">Done</span></li>
+                                            <li><span class="status-task-name">Vision &amp; Strategy</span><span
+                                                    class="status-task-badge done">Done</span></li>
+                                            <li><span class="status-task-name">Scope</span><span
+                                                    class="status-task-badge done">Done</span></li>
+                                            <li><span class="status-task-name">Stakeholders</span><span
+                                                    class="status-task-badge done">Done</span></li>
+                                            <li><span class="status-task-name">Methodology</span><span
+                                                    class="status-task-badge done">Done</span></li>
+                                            <li><span class="status-task-name">Deliverables &amp; DoD</span><span
+                                                    class="status-task-badge done">Done</span></li>
+                                            <li><span class="status-task-name">WBS</span><span
+                                                    class="status-task-badge done">Done</span></li>
+                                            <li><span class="status-task-name">Budget</span><span
+                                                    class="status-task-badge done">Done</span></li>
+                                            <li><span class="status-task-name">Tools</span><span
+                                                    class="status-task-badge done">Done</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Deliverable 1 -->
+                            <article class="status-accordion-item">
+                                <button class="status-accordion-header" type="button" aria-expanded="false">
+                                    <span>
+                                        <span class="status-accordion-title">Deliverable 1 – Experience &amp; Skills
+                                            Documentation</span>
+                                        <span class="status-accordion-meta">5 / 5 tasks complete</span>
+                                    </span>
+                                    <span class="status-accordion-chevron">▶</span>
+                                </button>
+                                <div class="status-accordion-body" hidden>
+                                    <div class="status-accordion-body-inner">
+                                        <ul class="status-task-list">
+                                            <li><span class="status-task-name">List Help Desk
+                                                    responsibilities</span><span
+                                                    class="status-task-badge done">Done</span></li>
+                                            <li><span class="status-task-name">Translate responsibilities into
+                                                    accomplishment statements</span><span
+                                                    class="status-task-badge done">Done</span></li>
+                                            <li><span class="status-task-name">Quantify accomplishments</span><span
+                                                    class="status-task-badge done">Done</span></li>
+                                            <li><span class="status-task-name">Map Help Desk skills → Analyst
+                                                    competencies</span><span class="status-task-badge done">Done</span>
+                                            </li>
+                                            <li><span class="status-task-name">Create bullet point bank (STAR format
+                                                    where needed)</span><span class="status-task-badge done">Done</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Deliverable 2 -->
+                            <article class="status-accordion-item">
+                                <button class="status-accordion-header" type="button" aria-expanded="false">
+                                    <span>
+                                        <span class="status-accordion-title">Deliverable 2 – LinkedIn Profile
+                                            Optimization</span>
+                                        <span class="status-accordion-meta">6 done, 2 not started</span>
+                                    </span>
+                                    <span class="status-accordion-chevron">▶</span>
+                                </button>
+                                <div class="status-accordion-body" hidden>
+                                    <div class="status-accordion-body-inner">
+                                        <ul class="status-task-list">
+                                            <li><span class="status-task-name">Review current LinkedIn
+                                                    profile</span><span class="status-task-badge done">Done</span></li>
+                                            <li><span class="status-task-name">Update profile photo &amp;
+                                                    banner</span><span class="status-task-badge done">Done</span></li>
+                                            <li><span class="status-task-name">Rewrite headline</span><span
+                                                    class="status-task-badge done">Done</span></li>
+                                            <li><span class="status-task-name">Rewrite About section</span><span
+                                                    class="status-task-badge done">Done</span></li>
+                                            <li><span class="status-task-name">Experience section with quantified
+                                                    results</span><span class="status-task-badge done">Done</span></li>
+                                            <li><span class="status-task-name">Add relevant skills</span><span
+                                                    class="status-task-badge done">Done</span></li>
+                                            <li><span class="status-task-name">Request
+                                                    endorsements/recommendations</span><span
+                                                    class="status-task-badge not-started">Not Started</span></li>
+                                            <li><span class="status-task-name">Final review with
+                                                    professor/mentor</span><span
+                                                    class="status-task-badge not-started">Not Started</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Deliverable 3 -->
+                            <article class="status-accordion-item">
+                                <button class="status-accordion-header" type="button" aria-expanded="false">
+                                    <span>
+                                        <span class="status-accordion-title">Deliverable 3 – Target Networking &amp;
+                                            Research</span>
+                                        <span class="status-accordion-meta">5 done, 3 in progress</span>
+                                    </span>
+                                    <span class="status-accordion-chevron">▶</span>
+                                </button>
+                                <div class="status-accordion-body" hidden>
+                                    <div class="status-accordion-body-inner">
+                                        <ul class="status-task-list">
+                                            <li><span class="status-task-name">Identify target industries</span><span
+                                                    class="status-task-badge done">Done</span></li>
+                                            <li><span class="status-task-name">Research 5+ organizations</span><span
+                                                    class="status-task-badge done">Done</span></li>
+                                            <li><span class="status-task-name">Create tracking sheet</span><span
+                                                    class="status-task-badge done">Done</span></li>
+                                            <li><span class="status-task-name">Identify 10–15 professionals</span><span
+                                                    class="status-task-badge done">Done</span></li>
+                                            <li><span class="status-task-name">Draft connection message</span><span
+                                                    class="status-task-badge done">Done</span></li>
+                                            <li><span class="status-task-name">Send 10+ connection requests</span><span
+                                                    class="status-task-badge in-progress">In Progress</span></li>
+                                            <li><span class="status-task-name">Engage with posts (3–5 per
+                                                    week)</span><span class="status-task-badge in-progress">In
+                                                    Progress</span></li>
+                                            <li><span class="status-task-name">Track responses and
+                                                    interactions</span><span class="status-task-badge in-progress">In
+                                                    Progress</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Deliverable 4 -->
+                            <article class="status-accordion-item">
+                                <button class="status-accordion-header" type="button" aria-expanded="false">
+                                    <span>
+                                        <span class="status-accordion-title">Deliverable 4 – Informational Outreach
+                                            &amp; Insights</span>
+                                        <span class="status-accordion-meta">2 done, 4 in progress</span>
+                                    </span>
+                                    <span class="status-accordion-chevron">▶</span>
+                                </button>
+                                <div class="status-accordion-body" hidden>
+                                    <div class="status-accordion-body-inner">
+                                        <ul class="status-task-list">
+                                            <li><span class="status-task-name">Draft outreach message</span><span
+                                                    class="status-task-badge done">Done</span></li>
+                                            <li><span class="status-task-name">Prepare question list</span><span
+                                                    class="status-task-badge done">Done</span></li>
+                                            <li><span class="status-task-name">Send outreach messages (3–5)</span><span
+                                                    class="status-task-badge in-progress">In Progress</span></li>
+                                            <li><span class="status-task-name">Schedule informational
+                                                    interview(s)</span><span class="status-task-badge in-progress">In
+                                                    Progress</span></li>
+                                            <li><span class="status-task-name">Conduct interview</span><span
+                                                    class="status-task-badge in-progress">In Progress</span></li>
+                                            <li><span class="status-task-name">Document insights and
+                                                    takeaways</span><span class="status-task-badge in-progress">In
+                                                    Progress</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Deliverable 5 -->
+                            <article class="status-accordion-item">
+                                <button class="status-accordion-header" type="button" aria-expanded="false">
+                                    <span>
+                                        <span class="status-accordion-title">Deliverable 5 – Tailored Resume &amp; Cover
+                                            Letter</span>
+                                        <span class="status-accordion-meta">3 done, 2 in progress, 1 not started</span>
+                                    </span>
+                                    <span class="status-accordion-chevron">▶</span>
+                                </button>
+                                <div class="status-accordion-body" hidden>
+                                    <div class="status-accordion-body-inner">
+                                        <ul class="status-task-list">
+                                            <li><span class="status-task-name">Select resume template</span><span
+                                                    class="status-task-badge done">Done</span></li>
+                                            <li><span class="status-task-name">Draft resume using experience
+                                                    bank</span><span class="status-task-badge done">Done</span></li>
+                                            <li><span class="status-task-name">Tailor resume to specific job
+                                                    posting</span><span class="status-task-badge in-progress">In
+                                                    Progress</span></li>
+                                            <li><span class="status-task-name">Draft cover letter</span><span
+                                                    class="status-task-badge done">Done</span></li>
+                                            <li><span class="status-task-name">Customize cover letter
+                                                    paragraph(s)</span><span class="status-task-badge in-progress">In
+                                                    Progress</span></li>
+                                            <li><span class="status-task-name">Review with professor/mentor</span><span
+                                                    class="status-task-badge not-started">Not Started</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Deliverable 6 -->
+                            <article class="status-accordion-item">
+                                <button class="status-accordion-header" type="button" aria-expanded="false">
+                                    <span>
+                                        <span class="status-accordion-title">Deliverable 6 – Analyst Job
+                                            Applications</span>
+                                        <span class="status-accordion-meta">1 done, 4 not started</span>
+                                    </span>
+                                    <span class="status-accordion-chevron">▶</span>
+                                </button>
+                                <div class="status-accordion-body" hidden>
+                                    <div class="status-accordion-body-inner">
+                                        <ul class="status-task-list">
+                                            <li><span class="status-task-name">Identify 3 job postings</span><span
+                                                    class="status-task-badge done">Done</span></li>
+                                            <li><span class="status-task-name">Customize resume for each
+                                                    posting</span><span class="status-task-badge not-started">Not
+                                                    Started</span></li>
+                                            <li><span class="status-task-name">Customize cover letter</span><span
+                                                    class="status-task-badge not-started">Not Started</span></li>
+                                            <li><span class="status-task-name">Submit applications</span><span
+                                                    class="status-task-badge not-started">Not Started</span></li>
+                                            <li><span class="status-task-name">Track confirmations and
+                                                    responses</span><span class="status-task-badge not-started">Not
+                                                    Started</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </article>
+                        </section>
                     </div>
                 </div>
             </section>
+
+
 
             <!-- 3. Project Closure Document -->
             <section class="app-window" data-app="closure-document" aria-hidden="true">
@@ -633,29 +1448,222 @@
                     </div>
                 </div>
                 <div class="window-content">
-                    <h2>Project Closure Document</h2>
-                    <p class="window-tagline">
-                        Final wrap-up of the project, capturing outcomes, lessons learned, and next steps.
-                    </p>
-                    <p class="window-body-text">
-                        <strong>Placeholder text:</strong> This section will contain the formal Project Closure
-                        Document,
-                        summarizing what was delivered, analyzing whether objectives were met, and reflecting on both
-                        successes
-                        and areas for improvement.
-                    </p>
+                    <div class="closure-inner">
+                        <h2>Project Closure Document</h2>
+                        <p class="window-tagline">
+                            A high-level summary of the <em>Help Desk to Analyst – Project Closure</em> project,
+                            the deliverables created, what was accomplished, and what comes next beyond this course.
+                        </p>
 
-                    <div class="window-body-highlight">
-                        You might include:
-                        <ul>
-                            <li>A recap of major deliverables: charter, status reports, STAR stories, and interviews.
-                            </li>
-                            <li>Insights on how this project shaped your path from Help Desk to Analyst.</li>
-                            <li>Action items and recommendations for future iterations of similar projects.</li>
-                        </ul>
+                        <!-- 1. High-level overview & why you chose it -->
+                        <section class="closure-section">
+                            <h3>1. Project Overview &amp; Rationale</h3>
+                            <p>
+                                This project was designed as a structured bridge between my current role as a
+                                <strong>Help Desk Associate</strong> at Pasadena City College and my target path as a
+                                <strong>Business/Data Analyst</strong>. Rather than treating the course as a purely
+                                theoretical exercise, I used CIS 4860 as an opportunity to frame my real work,
+                                responsibilities, and career transition as an end-to-end project.
+                            </p>
+                            <p>
+                                I chose this project because it solves a very real problem: many IT professionals
+                                perform
+                                analyst-like work every day but don’t formally capture it, frame it, or present it in a
+                                way
+                                that translates to analyst roles. By building a project charter, structured
+                                deliverables,
+                                stakeholder interviews, and this interactive closure website, I created a practical
+                                roadmap
+                                that connects my Help Desk experience to analyst competencies and future job
+                                applications.
+                            </p>
+                        </section>
+
+                        <!-- 2. High-level deliverables -->
+                        <section class="closure-section">
+                            <h3>2. High-Level Deliverables</h3>
+                            <p>
+                                The project produced a set of deliverables that blend traditional project management
+                                artifacts with career-focused assets:
+                            </p>
+                            <div class="closure-deliverables-list">
+                                <div class="closure-deliverable-item">
+                                    <div class="closure-deliverable-icon">📜</div>
+                                    <div class="closure-deliverable-text">
+                                        <strong>Project Charter</strong> – Defined the project scope, objectives,
+                                        success
+                                        criteria, stakeholders, methodology, WBS, and tools for the
+                                        <em>Help Desk to Analyst</em> transition.
+                                    </div>
+                                </div>
+
+                                <div class="closure-deliverable-item">
+                                    <div class="closure-deliverable-icon">🧠</div>
+                                    <div class="closure-deliverable-text">
+                                        <strong>Experience &amp; Skills Documentation</strong> – Mapped Help Desk duties
+                                        into
+                                        quantified accomplishment statements and analyst-aligned competencies.
+                                    </div>
+                                </div>
+
+                                <div class="closure-deliverable-item">
+                                    <div class="closure-deliverable-icon">🔗</div>
+                                    <div class="closure-deliverable-text">
+                                        <strong>LinkedIn Profile Optimization</strong> – Updated headline, About,
+                                        Experience,
+                                        skills, and visuals to reflect a Help Desk &rarr; Analyst narrative.
+                                    </div>
+                                </div>
+
+                                <div class="closure-deliverable-item">
+                                    <div class="closure-deliverable-icon">🌐</div>
+                                    <div class="closure-deliverable-text">
+                                        <strong>Targeted Networking &amp; Outreach Assets</strong> – Built a tracking
+                                        sheet,
+                                        drafted outreach messages, and identified professionals and organizations
+                                        aligned with
+                                        analyst roles (especially in higher education and public sector).
+                                    </div>
+                                </div>
+
+                                <div class="closure-deliverable-item">
+                                    <div class="closure-deliverable-icon">⭐</div>
+                                    <div class="closure-deliverable-text">
+                                        <strong>STAR Stories &amp; Interview Insights</strong> – Documented key Help
+                                        Desk
+                                        experiences as STAR stories and captured lessons from two Project Manager
+                                        interviews in
+                                        ITS.
+                                    </div>
+                                </div>
+
+                                <div class="closure-deliverable-item">
+                                    <div class="closure-deliverable-icon">📄</div>
+                                    <div class="closure-deliverable-text">
+                                        <strong>Tailored Resume, Cover Letter &amp; Job Application Plan</strong> –
+                                        Drafted an
+                                        analyst-focused resume and cover letter, identified target job postings, and
+                                        outlined a
+                                        plan for submitting customized applications.
+                                    </div>
+                                </div>
+
+                                <div class="closure-deliverable-item">
+                                    <div class="closure-deliverable-icon">🖥️</div>
+                                    <div class="closure-deliverable-text">
+                                        <strong>Interactive Closure Website</strong> – This Windows-style single-page
+                                        interface
+                                        that organizes the charter, status dashboard, closure document, STAR stories,
+                                        and
+                                        stakeholder interviews into one cohesive artifact.
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 3. What you accomplished -->
+                        <section class="closure-section">
+                            <h3>3. What Was Accomplished</h3>
+                            <p>
+                                Over the course of the project, I moved from vague ideas about “wanting to become an
+                                analyst” to a concrete, documented pathway supported by real artifacts and data. Key
+                                accomplishments include:
+                            </p>
+                            <ul>
+                                <li>
+                                    <strong>Clarified my transition story</strong> by formally defining scope,
+                                    objectives,
+                                    stakeholders, and constraints in the Project Charter.
+                                </li>
+                                <li>
+                                    <strong>Translated Help Desk responsibilities into measurable achievements</strong>,
+                                    quantifying impact and explicitly mapping skills to analyst competencies.
+                                </li>
+                                <li>
+                                    <strong>Rebuilt my LinkedIn presence</strong> to better reflect my current role,
+                                    real
+                                    results, and future direction toward Business/Data Analyst positions.
+                                </li>
+                                <li>
+                                    <strong>Expanded my professional network</strong> by identifying organizations and
+                                    professionals to connect with and beginning ongoing outreach and engagement.
+                                </li>
+                                <li>
+                                    <strong>Captured rich qualitative insight</strong> from two PM interviews, including
+                                    a
+                                    realistic view of hiring criteria and how to frame non-PM work as legitimate project
+                                    experience.
+                                </li>
+                                <li>
+                                    <strong>Documented five detailed STAR stories</strong> that convert everyday Help
+                                    Desk
+                                    scenarios into interview-ready narratives demonstrating analysis, leadership,
+                                    resilience,
+                                    and process improvement.
+                                </li>
+                                <li>
+                                    <strong>Built a reusable front-end project</strong> that not only meets course
+                                    requirements but can also serve as a live portfolio artifact beyond CIS 4860.
+                                </li>
+                            </ul>
+
+                            <div class="closure-outcomes-tags">
+                                <span class="closure-outcome-tag">Career Clarity</span>
+                                <span class="closure-outcome-tag">Analyst Positioning</span>
+                                <span class="closure-outcome-tag">Stakeholder Insight</span>
+                                <span class="closure-outcome-tag">Reusable Portfolio Asset</span>
+                            </div>
+                        </section>
+
+                        <!-- 4. What's Next -->
+                        <section class="closure-section">
+                            <h3>4. What’s Next</h3>
+                            <p>
+                                This project closes out the course, but it does not close out the journey. The next
+                                steps
+                                focus on finishing in-progress tasks and executing on the roadmap that this project
+                                helped
+                                define:
+                            </p>
+                            <ul>
+                                <li>
+                                    <strong>Complete remaining LinkedIn and networking tasks</strong>, including
+                                    requesting
+                                    endorsements, continuing to send connection requests, and engaging with analyst and
+                                    higher-ed IT communities.
+                                </li>
+                                <li>
+                                    <strong>Finish tailoring the resume and cover letter</strong> for specific analyst
+                                    postings and incorporate ongoing feedback from mentors and managers.
+                                </li>
+                                <li>
+                                    <strong>Submit targeted job applications</strong> for 2–3 Business/Data Analyst or
+                                    hybrid
+                                    IT-analyst roles, starting with organizations already identified in Deliverable 3.
+                                </li>
+                                <li>
+                                    <strong>Continue informational interviews</strong> with analysts, PMs, and leaders
+                                    at
+                                    Pasadena City College and beyond to refine expectations and opportunities.
+                                </li>
+                                <li>
+                                    <strong>Iterate on this closure website</strong> by adding new projects,
+                                    visualizations,
+                                    or case studies as I gain more experience in analytics and project work.
+                                </li>
+                            </ul>
+                            <p>
+                                In short, this project gave me more than a grade—it gave me a structured narrative,
+                                concrete
+                                artifacts, and a roadmap to move from Help Desk to Analyst with intention, evidence, and
+                                momentum.
+                            </p>
+                        </section>
                     </div>
                 </div>
+
             </section>
+
 
             <!-- 4. STAR Stories -->
             <section class="app-window" data-app="star-stories" aria-hidden="true">
@@ -668,30 +1676,289 @@
                         <button class="window-btn close-btn" aria-label="Close STAR Stories window">&times;</button>
                     </div>
                 </div>
-                <div class="window-content">
-                    <h2>STAR Stories</h2>
-                    <p class="window-tagline">
-                        Structured narratives (Situation, Task, Action, Result) that highlight your skills and impact.
-                    </p>
-                    <p class="window-body-text">
-                        <strong>Placeholder text:</strong> This section will collect 3–5 fully written STAR stories that
-                        showcase
-                        key experiences—from handling complex support incidents to leading documentation and analysis
-                        efforts.
-                        These stories can be reused in interviews, your LinkedIn profile, and future applications.
-                    </p>
 
-                    <div class="window-body-highlight">
-                        Suggested STAR themes:
-                        <ul>
-                            <li>Banner 9 rollout and your role in systems analysis and documentation.</li>
-                            <li>Transforming student worker performance through coaching and process improvements.</li>
-                            <li>Using ticket data analytics to better understand Help Desk demand and recurring issues.
-                            </li>
-                        </ul>
+                <div class="window-content">
+                    <!-- Intro / explanation -->
+                    <h2>STAR Stories</h2>
+                    <div class="star-stories-intro">
+                        <p class="window-tagline">
+                            Structured narratives (Situation, Task, Action, Result) that highlight how my Help Desk role
+                            overlaps with project management, analysis, leadership, and communication.
+                        </p>
+                        <p class="window-body-text">
+                            These stories are designed for interviews, performance reviews, and future applications.
+                            They translate day-to-day work into clear, outcome-focused examples that show how I analyze
+                            problems, collaborate with teams, and deliver results.
+                        </p>
+                    </div>
+
+                    <!-- STAR story cards grid -->
+                    <div class="star-grid">
+                        <!-- STAR 1: Banner 9 Rollout – Faculty Crisis Response -->
+                        <article class="star-card">
+                            <div class="star-title">STAR Story 1 – Banner 9 Rollout: Faculty Crisis Response</div>
+                            <div class="star-meta">
+                                <span class="star-tag">Systems Analysis</span>
+                                <span class="star-tag">Root Cause Analysis</span>
+                                <span class="star-tag">Documentation</span>
+                                <span class="star-tag">Cross-Team Collaboration</span>
+                                <span class="star-tag">Stakeholder Management</span>
+                            </div>
+                            <div class="star-body">
+                                <dl>
+                                    <dt>Situation</dt>
+                                    <dd>
+                                        After Banner 9 went live, faculty struggled to find critical workflows like
+                                        grade
+                                        submission and roster access. Ticket volume surged by more than 40%, and
+                                        frustration
+                                        increased as grading and deadline pressures mounted.
+                                    </dd>
+
+                                    <dt>Task</dt>
+                                    <dd>
+                                        Stabilize Help Desk operations, reduce confusion, and give faculty clear
+                                        guidance so
+                                        they could complete time-sensitive tasks without getting stuck.
+                                    </dd>
+
+                                    <dt>Action</dt>
+                                    <dd>
+                                        I analyzed the first two weeks of SSB9-related tickets and categorized
+                                        workflow-breaking issues. I met with the Enterprise Application Services team to
+                                        confirm the correct navigation paths and system behavior, then created
+                                        step-by-step
+                                        guides and canned responses that addressed the most common problems. I also
+                                        shared
+                                        patterns and user feedback in cross-department meetings to improve documentation
+                                        and
+                                        messaging.
+                                    </dd>
+
+                                    <dt>Result</dt>
+                                    <dd>
+                                        The documentation was accessed more than 50 times in three weeks, faculty
+                                        regained the
+                                        ability to complete critical tasks, and escalations decreased. The Help Desk was
+                                        able
+                                        to regain stability and support faculty effectively during a high-pressure
+                                        deadline
+                                        period.
+                                    </dd>
+                                </dl>
+                            </div>
+                        </article>
+
+                        <!-- STAR 2: Help Desk Ticket Trend Visualization for Leadership -->
+                        <article class="star-card">
+                            <div class="star-title">STAR Story 2 – Help Desk Ticket Trend Visualization for Leadership
+                            </div>
+                            <div class="star-meta">
+                                <span class="star-tag">Analytics</span>
+                                <span class="star-tag">Data Visualization</span>
+                                <span class="star-tag">Executive Communication</span>
+                                <span class="star-tag">Trend Analysis</span>
+                            </div>
+                            <div class="star-body">
+                                <dl>
+                                    <dt>Situation</dt>
+                                    <dd>
+                                        ITS leadership did not have a clear, visual way to see multi-year Help Desk
+                                        ticket
+                                        trends or identify seasonal spikes and anomalies.
+                                    </dd>
+
+                                    <dt>Task</dt>
+                                    <dd>
+                                        Analyze several years of ticket data to uncover patterns, identify unusual
+                                        spikes, and
+                                        communicate meaningful insights that could inform decisions about staffing,
+                                        documentation, and system rollouts.
+                                    </dd>
+
+                                    <dt>Action</dt>
+                                    <dd>
+                                        I pulled four years of ticket data and built charts showing monthly ticket
+                                        counts by
+                                        year. When I noticed unusual surges, I drilled down by category to understand
+                                        which
+                                        types of issues were driving the volume. I summarized the insights and presented
+                                        them
+                                        to the Computer Support lead and IT directors, highlighting when and why the
+                                        biggest
+                                        spikes occurred.
+                                    </dd>
+
+                                    <dt>Result</dt>
+                                    <dd>
+                                        The visualization uncovered a 200+ ticket spike that drew leadership attention.
+                                        The
+                                        director shared my charts with the CTO, who responded, “Great charts, Gio.” The
+                                        analysis helped leadership better understand demand patterns and contributed to
+                                        conversations about documentation priorities and resource planning.
+                                    </dd>
+                                </dl>
+                            </div>
+                        </article>
+
+                        <!-- STAR 3: Student Worker Performance Transformation -->
+                        <article class="star-card">
+                            <div class="star-title">STAR Story 3 – Student Worker Performance Transformation</div>
+                            <div class="star-meta">
+                                <span class="star-tag">Leadership</span>
+                                <span class="star-tag">Training</span>
+                                <span class="star-tag">Coaching</span>
+                                <span class="star-tag">Capacity Building</span>
+                            </div>
+                            <div class="star-body">
+                                <dl>
+                                    <dt>Situation</dt>
+                                    <dd>
+                                        Student workers at the Help Desk initially resolved only about 10 tickets per
+                                        week as
+                                        a team. They lacked confidence, hesitated to take ownership, and often escalated
+                                        issues that they were capable of handling with the right support.
+                                    </dd>
+
+                                    <dt>Task</dt>
+                                    <dd>
+                                        Increase their confidence and capability, improve their technical communication,
+                                        and
+                                        expand overall Help Desk capacity without adding additional full-time staff.
+                                    </dd>
+
+                                    <dt>Action</dt>
+                                    <dd>
+                                        I created a more structured onboarding process, walking them through common
+                                        scenarios and tools. I delegated technical tasks in a gradual, supportive way
+                                        and
+                                        coached them on troubleshooting steps and customer-friendly communication. I
+                                        also
+                                        encouraged them to document solutions they discovered to reinforce learning and
+                                        support a shift-left approach.
+                                    </dd>
+
+                                    <dt>Result</dt>
+                                    <dd>
+                                        Student worker output increased to more than 40 tickets per week — a 300%
+                                        improvement.
+                                        They became more independent and required fewer escalations for routine issues.
+                                        The
+                                        Help Desk’s overall capacity and responsiveness improved, while the students
+                                        gained
+                                        valuable, transferable experience.
+                                    </dd>
+                                </dl>
+                            </div>
+                        </article>
+
+                        <!-- STAR 4: Fixing Microsoft Tenant Migration Issues on macOS -->
+                        <article class="star-card">
+                            <div class="star-title">STAR Story 4 – Fixing Microsoft Tenant Migration Issues on macOS
+                            </div>
+                            <div class="star-meta">
+                                <span class="star-tag">Technical Analysis</span>
+                                <span class="star-tag">Root Cause Analysis</span>
+                                <span class="star-tag">Systems Troubleshooting</span>
+                                <span class="star-tag">Documentation</span>
+                            </div>
+                            <div class="star-body">
+                                <dl>
+                                    <dt>Situation</dt>
+                                    <dd>
+                                        After a Microsoft 365 tenant migration, macOS users experienced persistent login
+                                        loops
+                                        in Office apps. Productivity was blocked, and even escalated teams struggled to
+                                        find a
+                                        consistent fix.
+                                    </dd>
+
+                                    <dt>Task</dt>
+                                    <dd>
+                                        Identify a reliable, repeatable workaround that could be used at the Help Desk
+                                        level
+                                        to resolve the issue and reduce recurring tickets.
+                                    </dd>
+
+                                    <dt>Action</dt>
+                                    <dd>
+                                        I tested multiple workflows and narrowed down the pattern that triggered the
+                                        login
+                                        loop. Eventually, I found that launching Word from Office.com resynced the
+                                        license
+                                        and broke the loop. I documented the exact steps clearly and shared the solution
+                                        with
+                                        the Help Desk and escalation teams, updating internal knowledge base articles.
+                                    </dd>
+
+                                    <dt>Result</dt>
+                                    <dd>
+                                        The workaround resolved the issue consistently and was adopted as the go-to
+                                        solution
+                                        across IT teams. Repeat tickets for the same problem dropped significantly, and
+                                        users
+                                        were able to regain access to their applications much faster.
+                                    </dd>
+                                </dl>
+                            </div>
+                        </article>
+
+                        <!-- STAR 5: Leading Campus IT Workshops -->
+                        <article class="star-card">
+                            <div class="star-title">STAR Story 5 – Leading Campus IT Workshops to Improve Ticket Quality
+                            </div>
+                            <div class="star-meta">
+                                <span class="star-tag">Public Speaking</span>
+                                <span class="star-tag">Training</span>
+                                <span class="star-tag">Stakeholder Communication</span>
+                                <span class="star-tag">Initiative</span>
+                            </div>
+                            <div class="star-body">
+                                <dl>
+                                    <dt>Situation</dt>
+                                    <dd>
+                                        Many campus users submitted vague or incomplete IT tickets, which slowed
+                                        resolution
+                                        times and created unnecessary back-and-forth. Historically, Help Desk Associates
+                                        did
+                                        not lead user-facing workshops or training sessions.
+                                    </dd>
+
+                                    <dt>Task</dt>
+                                    <dd>
+                                        Improve ticket quality and campus understanding of IT processes by creating
+                                        accessible
+                                        training for faculty and staff.
+                                    </dd>
+
+                                    <dt>Action</dt>
+                                    <dd>
+                                        Within my first six months, I volunteered to help lead IT workshops focused on
+                                        how to
+                                        submit effective tickets, troubleshoot common issues, and navigate core systems.
+                                        I
+                                        created clear, user-friendly content with examples and live demos, and partnered
+                                        with
+                                        IT directors who joined as co-presenters and guest speakers.
+                                    </dd>
+
+                                    <dt>Result</dt>
+                                    <dd>
+                                        I co-hosted three workshops with more than 40 attendees each. The workshops
+                                        became a
+                                        recurring ITS initiative, ticket quality improved, and campus users gained a
+                                        better
+                                        understanding of how to work with IT. The Help Desk began to be seen as a
+                                        proactive
+                                        educational resource rather than only a reactive support channel.
+                                    </dd>
+                                </dl>
+                            </div>
+                        </article>
                     </div>
                 </div>
             </section>
+
 
             <!-- 5. Stakeholder Interview Documentation -->
             <section class="app-window" data-app="stakeholder-interviews" aria-hidden="true">
@@ -735,13 +2002,10 @@
                         </div>
 
                         <div class="video-wrapper">
-                            <iframe
-  src="https://www.youtube.com/embed/U_yBxYo2Ymw"
-  title="PM Interview 1 – William Ep: Qualities in People He Hires or Works With"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-  referrerpolicy="strict-origin-when-cross-origin"
-  allowfullscreen
-></iframe>
+                            <iframe src="https://www.youtube.com/embed/U_yBxYo2Ymw"
+                                title="PM Interview 1 – William Ep: Qualities in People He Hires or Works With"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
                         </div>
 
@@ -787,13 +2051,10 @@
                         </div>
 
                         <div class="video-wrapper">
-                            <iframe
-  src="https://www.youtube.com/embed/h6BidrNHwp8"
-  title="PM Interview 2 – John Chang: Advice for Students Learning Project Management"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-  referrerpolicy="strict-origin-when-cross-origin"
-  allowfullscreen
-></iframe>
+                            <iframe src="https://www.youtube.com/embed/h6BidrNHwp8"
+                                title="PM Interview 2 – John Chang: Advice for Students Learning Project Management"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
                         </div>
 
@@ -863,6 +2124,8 @@
             const desktopHeader = document.querySelector(".desktop-header");
             const desktop = document.querySelector(".desktop");
 
+            const accordionHeaders = Array.from(document.querySelectorAll(".status-accordion-header"));
+
             function resetAllApps() {
                 appWindows.forEach((win) => {
                     win.classList.remove("is-visible", "focused");
@@ -874,6 +2137,23 @@
 
                 desktopHeader.classList.remove("dimmed");
                 desktop.classList.remove("dimmed");
+            }
+
+            // Animate status progress bars when Status window opens
+            function animateStatusBars() {
+                const bars = document.querySelectorAll(".progress-bar-fill");
+                bars.forEach((bar) => {
+                    const target = bar.dataset.percent;
+                    if (!target) return;
+
+                    // reset to 0, then transition to target
+                    bar.style.width = "0%";
+                    // force reflow
+                    void bar.offsetWidth;
+                    setTimeout(() => {
+                        bar.style.width = target + "%";
+                    }, 40);
+                });
             }
 
             function openApp(appId) {
@@ -894,6 +2174,11 @@
 
                 desktopHeader.classList.add("dimmed");
                 desktop.classList.add("dimmed");
+
+                // Trigger progress animation when opening Status Reports
+                if (appId === "status-reports") {
+                    animateStatusBars();
+                }
             }
 
             function closeApp(windowEl) {
@@ -916,6 +2201,7 @@
                 }, 300);
             }
 
+            // Taskbar icon click behavior
             taskbarIcons.forEach((icon) => {
                 icon.addEventListener("click", () => {
                     const appId = icon.dataset.app;
@@ -930,6 +2216,7 @@
                 });
             });
 
+            // Window close buttons
             closeButtons.forEach((btn) => {
                 btn.addEventListener("click", (event) => {
                     const windowEl = event.target.closest(".app-window");
@@ -937,10 +2224,32 @@
                 });
             });
 
+            // Accordion behavior (Status window detailed tasks)
+            accordionHeaders.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const item = btn.closest(".status-accordion-item");
+                    const body = item.querySelector(".status-accordion-body");
+                    const isOpen = item.classList.contains("open");
+
+                    if (isOpen) {
+                        item.classList.remove("open");
+                        body.style.maxHeight = null;
+                        body.hidden = true;
+                        btn.setAttribute("aria-expanded", "false");
+                    } else {
+                        item.classList.add("open");
+                        body.hidden = false;
+                        body.style.maxHeight = body.scrollHeight + "px";
+                        btn.setAttribute("aria-expanded", "true");
+                    }
+                });
+            });
+
             // Optionally auto-open a default app:
             // openApp("project-charter");
         })();
     </script>
+
 </body>
 
 </html>
